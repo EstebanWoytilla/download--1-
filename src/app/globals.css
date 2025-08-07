@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 257 11% 11%; /* #1A181F - Very dark desaturated purple */
+    --foreground: 257 50% 95%; /* Light color for text on dark background */
+
+    --card: 257 11% 14%; /* Slightly lighter than background */
+    --card-foreground: 257 50% 95%;
+
+    --popover: 257 11% 10%; /* Darker for popovers */
+    --popover-foreground: 257 50% 95%;
+
+    --primary: 260 28% 61%; /* #A08ABF - Desaturated purple */
+    --primary-foreground: 260 30% 15%; /* Darker text for primary buttons */
+
+    --secondary: 257 11% 20%; /* A secondary dark shade */
+    --secondary-foreground: 257 50% 90%;
+
+    --muted: 257 11% 25%; /* Muted shade */
+    --muted-foreground: 257 30% 70%; /* Muted text */
+
+    --accent: 175 65% 51%; /* #30D5C8 - Cyan */
+    --accent-foreground: 175 65% 10%; /* Darker text for accent elements */
+
+    --destructive: 0 72% 51%; /* A standard destructive red */
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 257 11% 25%; /* Border color */
+    --input: 257 11% 22%; /* Input background */
+    --ring: 175 65% 51%; /* Ring color (accent) */
+
+    --radius: 0.5rem;
+
+    /* Sidebar specific variables, ensuring they align with the dark theme */
+    --sidebar-background: 257 11% 9%; /* Even darker for sidebar */
+    --sidebar-foreground: 257 40% 80%;
+    --sidebar-primary: 175 65% 51%; /* Accent color for sidebar primary elements */
+    --sidebar-primary-foreground: 175 65% 10%;
+    --sidebar-accent: 257 11% 15%;
+    --sidebar-accent-foreground: 175 60% 80%;
+    --sidebar-border: 257 11% 20%;
+    --sidebar-ring: 175 65% 51%;
+
+    --chart-1: 260 28% 61%; /* Primary */
+    --chart-2: 175 65% 51%; /* Accent */
+    --chart-3: 257 30% 70%; /* Muted Foreground */
+    --chart-4: 0 72% 51%; /* Destructive */
+    --chart-5: 257 40% 80%; /* Sidebar Foreground */
+  }
+
+  /* The .dark class can be identical if :root already defines the dark theme */
+  .dark {
+    --background: 257 11% 11%;
+    --foreground: 257 50% 95%;
+    --card: 257 11% 14%;
+    --card-foreground: 257 50% 95%;
+    --popover: 257 11% 10%;
+    --popover-foreground: 257 50% 95%;
+    --primary: 260 28% 61%;
+    --primary-foreground: 260 30% 15%;
+    --secondary: 257 11% 20%;
+    --secondary-foreground: 257 50% 90%;
+    --muted: 257 11% 25%;
+    --muted-foreground: 257 30% 70%;
+    --accent: 175 65% 51%;
+    --accent-foreground: 175 65% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 257 11% 25%;
+    --input: 257 11% 22%;
+    --ring: 175 65% 51%;
+    
+    --sidebar-background: 257 11% 9%;
+    --sidebar-foreground: 257 40% 80%;
+    --sidebar-primary: 175 65% 51%;
+    --sidebar-primary-foreground: 175 65% 10%;
+    --sidebar-accent: 257 11% 15%;
+    --sidebar-accent-foreground: 175 60% 80%;
+    --sidebar-border: 257 11% 20%;
+    --sidebar-ring: 175 65% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for a more integrated dark theme look */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background) / 0.5);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--accent));
+}
